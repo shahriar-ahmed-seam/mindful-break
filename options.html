@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mindful Break — Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body data-theme="auto">
+    <div class="page">
+      <header class="page__header">
+        <div class="brand">
+          <img src="icons/icon48.png" alt="" width="36" height="36" />
+          <div>
+            <h1>Mindful Break</h1>
+            <p class="tagline">Focus better. Rest mindfully.</p>
+          </div>
+        </div>
+        <span id="savedToast" class="toast" role="status" aria-live="polite" hidden>Saved</span>
+      </header>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab" data-tab="settings" role="tab" aria-selected="true">Settings</button>
+        <button class="tab" data-tab="stats" role="tab" aria-selected="false">Statistics</button>
+        <button class="tab" data-tab="about" role="tab" aria-selected="false">About</button>
+      </nav>
+
+      <!-- SETTINGS -->
+      <section id="panel-settings" class="panel" role="tabpanel">
+        <div class="card">
+          <h2>Durations</h2>
+          <label class="field">
+            <span>Focus length <small>(minutes)</small></span>
+            <input type="number" id="focusMinutes" min="1" max="180" />
+          </label>
+          <label class="field">
+            <span>Short break <small>(minutes)</small></span>
+            <input type="number" id="shortBreakMinutes" min="1" max="60" />
+          </label>
+          <label class="field">
+            <span>Long break <small>(minutes)</small></span>
+            <input type="number" id="longBreakMinutes" min="1" max="120" />
+          </label>
+          <label class="field">
+            <span>Sessions before long break</span>
+            <input type="number" id="sessionsBeforeLongBreak" min="1" max="12" />
+          </label>
+        </div>
+
+        <div class="card">
+          <h2>Automation</h2>
+          <label class="switch-row">
+            <span>Auto-start breaks after focus</span>
+            <input type="checkbox" id="autoStartBreaks" class="switch" />
+          </label>
+          <label class="switch-row">
+            <span>Auto-start focus after breaks</span>
+            <input type="checkbox" id="autoStartFocus" class="switch" />
+          </label>
+          <label class="switch-row">
+            <span>Strict mode <small>(can't skip focus)</small></span>
+            <input type="checkbox" id="strictMode" class="switch" />
+          </label>
+        </div>
+
+        <div class="card">
+          <h2>Alerts</h2>
+          <label class="switch-row">
+            <span>Desktop notifications</span>
+            <input type="checkbox" id="notificationsEnabled" class="switch" />
+          </label>
+          <label class="switch-row">
+            <span>Play a chime</span>
+            <input type="checkbox" id="soundEnabled" class="switch" />
+          </label>
+          <label class="field">
+            <span>Chime volume</span>
+            <input type="range" id="soundVolume" min="0" max="1" step="0.05" />
+          </label>
+          <button id="testSound" class="btn btn--ghost" type="button">Test chime</button>
+          <label class="field">
+            <span>Snooze length <small>(minutes)</small></span>
+            <input type="number" id="snoozeMinutes" min="1" max="60" />
+          </label>
+        </div>
+
+        <div class="card">
+          <h2>Quiet hours</h2>
+          <label class="switch-row">
+            <span>Mute alerts during a time window</span>
+            <input type="checkbox" id="quietHoursEnabled" class="switch" />
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>From</span>
+              <input type="time" id="quietStart" />
+            </label>
+            <label class="field">
+              <span>To</span>
+              <input type="time" id="quietEnd" />
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Appearance & goals</h2>
+          <label class="field">
+            <span>Theme</span>
+            <select id="theme">
+              <option value="auto">System</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </label>
+          <label class="switch-row">
+            <span>Show countdown badge on icon</span>
+            <input type="checkbox" id="showBadge" class="switch" />
+          </label>
+          <label class="field">
+            <span>Daily focus goal <small>(sessions)</small></span>
+            <input type="number" id="dailyGoalSessions" min="1" max="50" />
+          </label>
+        </div>
+
+        <div class="card card--danger">
+          <h2>Reset</h2>
+          <p class="muted">Restore default settings. Your statistics are kept.</p>
+          <button id="resetSettings" class="btn btn--danger-ghost" type="button">Reset settings to defaults</button>
+        </div>
+      </section>
+
+      <!-- STATS -->
+      <section id="panel-stats" class="panel" role="tabpanel" hidden>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <span id="statToday" class="stat-box__value">0</span>
+            <span class="stat-box__label">Sessions today</span>
+          </div>
+          <div class="stat-box">
+            <span id="statTodayFocus" class="stat-box__value">0m</span>
+            <span class="stat-box__label">Focused today</span>
+          </div>
+          <div class="stat-box">
+            <span id="statStreak" class="stat-box__value">0</span>
+            <span class="stat-box__label">Day streak</span>
+          </div>
+          <div class="stat-box">
+            <span id="statTotal" class="stat-box__value">0</span>
+            <span class="stat-box__label">Total sessions</span>
+          </div>
+          <div class="stat-box">
+            <span id="statTotalFocus" class="stat-box__value">0m</span>
+            <span class="stat-box__label">Total focus time</span>
+          </div>
+          <div class="stat-box">
+            <span id="statBreaks" class="stat-box__value">0</span>
+            <span class="stat-box__label">Total breaks</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Last 7 days</h2>
+          <div id="chart" class="chart" aria-label="Focus sessions over the last 7 days"></div>
+        </div>
+
+        <div class="card card--danger">
+          <h2>Reset statistics</h2>
+          <p class="muted">Permanently delete all recorded sessions and streaks.</p>
+          <button id="resetStats" class="btn btn--danger-ghost" type="button">Clear all statistics</button>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="panel-about" class="panel" role="tabpanel" hidden>
+        <div class="card">
+          <h2>About Mindful Break</h2>
+          <p>
+            Mindful Break is a calm Pomodoro-style timer that helps you alternate
+            focused work with restorative breaks. It nudges you to rest your eyes,
+            stretch and breathe — protecting your health and attention.
+          </p>
+          <p class="muted">Version <span id="version">2.0.0</span></p>
+        </div>
+        <div class="card">
+          <h2>Keyboard shortcuts</h2>
+          <ul class="shortcuts">
+            <li><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> — Start / pause / resume</li>
+            <li><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> — Reset</li>
+            <li><kbd>Space</kbd> — Toggle timer (in popup)</li>
+          </ul>
+          <p class="muted">Customize these at <code>chrome://extensions/shortcuts</code>.</p>
+        </div>
+        <div class="card">
+          <h2>Privacy</h2>
+          <p>
+            Everything stays on your device. Mindful Break has no servers, no
+            accounts and no trackers. It never sends your data anywhere.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

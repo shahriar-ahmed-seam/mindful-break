@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Mindful Break — Focus & Pomodoro Timer",
+    "description": "The name of the extension."
+  },
+  "extShortName": {
+    "message": "Mindful Break",
+    "description": "Short name shown under the toolbar icon."
+  },
+  "extDescription": {
+    "message": "A calm Pomodoro-style focus timer with smart break reminders, eye-rest tips, statistics, streaks and gentle chimes. Stay healthy and focused.",
+    "description": "The store and toolbar description of the extension."
+  }
+}

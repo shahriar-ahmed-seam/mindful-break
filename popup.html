@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mindful Break</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body data-theme="auto" data-phase="idle">
+    <header class="app-header">
+      <div class="brand">
+        <img src="icons/icon32.png" alt="" class="brand__logo" width="22" height="22" />
+        <span class="brand__name">Mindful Break</span>
+      </div>
+      <button id="openOptions" class="icon-btn" type="button" title="Settings" aria-label="Open settings">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path fill="currentColor" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm8.94 4a7.9 7.9 0 0 0-.13-1.45l2.11-1.65-2-3.46-2.49 1a8 8 0 0 0-2.5-1.45l-.38-2.64h-4l-.38 2.64a8 8 0 0 0-2.5 1.45l-2.49-1-2 3.46 2.11 1.65A7.9 7.9 0 0 0 3.06 12c0 .49.05.97.13 1.45L1.08 15.1l2 3.46 2.49-1a8 8 0 0 0 2.5 1.45l.38 2.64h4l.38-2.64a8 8 0 0 0 2.5-1.45l2.49 1 2-3.46-2.11-1.65c.08-.48.13-.96.13-1.45Z" />
+        </svg>
+      </button>
+    </header>
+
+    <main class="main">
+      <!-- Phase selector -->
+      <div class="phase-tabs" role="tablist" aria-label="Session type">
+        <button class="phase-tab" data-phase="focus" role="tab" type="button">Focus</button>
+        <button class="phase-tab" data-phase="shortBreak" role="tab" type="button">Short</button>
+        <button class="phase-tab" data-phase="longBreak" role="tab" type="button">Long</button>
+      </div>
+
+      <!-- Timer ring -->
+      <div class="timer">
+        <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+          <circle class="ring__track" cx="100" cy="100" r="88" />
+          <circle class="ring__progress" cx="100" cy="100" r="88" />
+        </svg>
+        <div class="timer__center">
+          <div id="phaseLabel" class="timer__label">Focus</div>
+          <div id="timeDisplay" class="timer__time" role="timer" aria-live="polite">25:00</div>
+          <div id="statusHint" class="timer__hint">Ready to start</div>
+        </div>
+      </div>
+
+      <!-- Session progress dots -->
+      <div id="sessionDots" class="session-dots" aria-label="Sessions until long break"></div>
+
+      <!-- Controls -->
+      <div class="controls">
+        <button id="primaryBtn" class="btn btn--primary" type="button">Start</button>
+        <button id="skipBtn" class="btn btn--ghost" type="button" title="Skip to next" aria-label="Skip to next phase">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 5v14l9-7-9-7Zm10 0h2v14h-2V5Z"/></svg>
+        </button>
+        <button id="resetBtn" class="btn btn--ghost" type="button" title="Reset" aria-label="Reset timer">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7Z"/></svg>
+        </button>
+      </div>
+
+      <!-- Break activity tip (shown during breaks) -->
+      <div id="tip" class="tip" hidden>
+        <span id="tipIcon" class="tip__icon">🌿</span>
+        <span id="tipText" class="tip__text"></span>
+      </div>
+
+      <!-- Today summary -->
+      <section class="summary" aria-label="Today's progress">
+        <div class="summary__item">
+          <span id="todaySessions" class="summary__value">0</span>
+          <span class="summary__label">Sessions</span>
+        </div>
+        <div class="summary__item">
+          <span id="todayFocus" class="summary__value">0m</span>
+          <span class="summary__label">Focused</span>
+        </div>
+        <div class="summary__item">
+          <span id="streak" class="summary__value">0</span>
+          <span class="summary__label">Day streak</span>
+        </div>
+      </section>
+
+      <div class="goal">
+        <div class="goal__row">
+          <span>Daily goal</span>
+          <span id="goalText">0 / 8</span>
+        </div>
+        <div class="goal__bar"><div id="goalFill" class="goal__fill"></div></div>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <button id="footerStats" class="link-btn" type="button">View stats</button>
+      <span class="dot-sep">•</span>
+      <button id="footerOptions" class="link-btn" type="button">Settings</button>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
