@@ -1,6 +1,6 @@
 {
   "name": "mindful-break",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "A calm Pomodoro-style focus timer Chrome extension with smart break reminders, eye-rest tips, statistics, streaks and gentle chimes.",
   "type": "module",
   "private": true,

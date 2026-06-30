@@ -36,6 +36,11 @@
 * {
   box-sizing: border-box;
 }
+
+/* The HTML `hidden` attribute must always win over component display rules. */
+[hidden] {
+  display: none !important;
+}
 body {
   margin: 0;
   background: var(--bg);

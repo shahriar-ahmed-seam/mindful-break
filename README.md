@@ -6,7 +6,7 @@
 
 **A calm Pomodoro-style focus timer that nudges you to rest your eyes, stretch and breathe.**
 
-[![Tests](https://img.shields.io/badge/tests-40%20passing-brightgreen)](#testing)
+[![Tests](https://github.com/shahriar-ahmed-seam/mindful-break/actions/workflows/test.yml/badge.svg)](https://github.com/shahriar-ahmed-seam/mindful-break/actions/workflows/test.yml)
 [![Manifest](https://img.shields.io/badge/manifest-v3-blue)](manifest.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-purple)](LICENSE)
 [![No tracking](https://img.shields.io/badge/privacy-100%25%20local-success)](PRIVACY.md)

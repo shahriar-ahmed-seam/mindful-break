@@ -4,6 +4,17 @@ All notable changes to Mindful Break are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/) and the project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [2.0.1] - 2026-06-30
+
+### Fixed
+- Tab panels on the options page now hide correctly when switching tabs, and the
+  break-tip bar no longer appears as an empty strip during focus/idle. Both were
+  caused by component `display` rules overriding the HTML `hidden` attribute; a
+  global `[hidden]` reset now takes precedence.
+
+### Added
+- Continuous integration: tests run automatically on every push via GitHub Actions.
+
 ## [2.0.0] - 2026-06-30
 
 A complete rebuild into a production-ready, store-deployable extension.
